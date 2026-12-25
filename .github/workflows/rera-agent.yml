@@ -1,0 +1,38 @@
+name: RERA agent
+
+on:
+  workflow_dispatch:
+    inputs:
+      projects:
+        description: "Project names or ORERA registration numbers, separated by commas. Leave empty to use projects.txt."
+        required: false
+
+permissions:
+  contents: read
+
+concurrency: rera-agent
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps --only-shell chromium
+      - name: Read ORERA
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          PROJECTS: ${{ inputs.projects }}
+        run: npm run rera -- "$PROJECTS"
+      - name: Save the Excel sheet
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: RERA results
+          path: output/*.xlsx
+          retention-days: 30

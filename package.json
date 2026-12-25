@@ -1,0 +1,24 @@
+{
+  "name": "homzo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Homzo real estate verification: data agents",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "rera": "tsx src/index.ts",
+    "test": "tsx --test test/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "exceljs": "^4.4.0",
+    "playwright": "1.63.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  }
+}
