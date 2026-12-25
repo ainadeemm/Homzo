@@ -1,4 +1,5 @@
 name: RERA agent
+run-name: "RERA agent: ${{ inputs.projects || 'projects.txt' }}"
 
 on:
   workflow_dispatch:
