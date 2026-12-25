@@ -53,4 +53,4 @@ Without a key the agent still runs, but fields that need a scanned certificate s
 | `src/fields.ts` | Works out each Homzo field, with status and delay rules |
 | `src/excel.ts` | Writes the sheet |
 
-`npm test` runs the tests and `npm run typecheck` checks the types.
+`npm test` runs the tests and `npm run typecheck` checks the types. GitHub runs both on every push.
